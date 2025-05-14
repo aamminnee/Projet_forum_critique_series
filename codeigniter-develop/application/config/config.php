@@ -23,7 +23,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 | a PHP script and you can easily do that on your own.
 |
 */
-$config['base_url'] = '~goncalvl/SAE_S2.02/codeigniter-develop';
+$config['base_url'] = '/~goncalvl/SAE_S2.02/codeigniter-develop';
 
 /*
 |--------------------------------------------------------------------------
@@ -472,4 +472,4 @@ $config['time_reference'] = 'local';
 | Comma-separated:	'10.0.1.200,192.168.5.0/24'
 | Array:		array('10.0.1.200', '192.168.5.0/24')
 */
-$config['proxy_ips'] = '';
+$config['proxy_ips'] = '~goncalvl/SAE_S2.02/codeigniter-develop/';
