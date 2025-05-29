@@ -23,7 +23,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 | a PHP script and you can easily do that on your own.
 |
 */
-$config['base_url'] = '/~goncalvl/SAE_S2.02/codeigniter-develop';
+$config['base_url'] = '/~aissyne/SAE_S2.02/codeigniter-develop';
 
 /*
 |--------------------------------------------------------------------------
