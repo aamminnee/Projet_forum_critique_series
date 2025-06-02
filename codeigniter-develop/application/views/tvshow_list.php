@@ -2,13 +2,13 @@
 <section class="list">
 <?php
 foreach($tvshow as $show){
-	echo "<article>";
-	echo "<header class='short-text'>";
-	echo anchor("","{$show->name}");
-	echo "</header>";
-	echo '<img src="data:image/jpeg;base64,'.base64_encode($show->jpeg).'" />';
-	echo "<footer class='short-text'>{$show->nb} saisons</footer>";
-	echo "</article>";
+    echo "<article>";
+    echo "<header class='short-text'>";
+    echo anchor("Series?id={$show->id}", "{$show->name}");
+    echo "</header>";
+    echo '<img src="data:image/jpeg;base64,'.base64_encode($show->jpeg).'" />';
+    echo "<footer class='short-text'>{$show->nb} saisons</footer>";
+    echo "</article>";
 }
 ?>
 </section>
