@@ -22,6 +22,7 @@ class Login extends CI_Controller {
         $user = $this->Utilisateur_model->login($name, $password);
         if ($user) {
             $this->session->set_userdata('name', $name);
+            $this->session->set_userdata('id', $user->id);
             redirect('tvshow');
         } else {
             $data['error'] = "Échec de la connexion.";
@@ -36,7 +37,6 @@ class Login extends CI_Controller {
         $this->session->sess_destroy();
         redirect('tvshow');
     }
-    
-    
+
 }
 ?>
