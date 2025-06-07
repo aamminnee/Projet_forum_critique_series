@@ -109,5 +109,47 @@ class Tvshow_model extends CI_Model {
         return $this->db->query($query, $id_serie)->result();
     }
     
+    public function getTvshow_by_name($name) {
+        $sql = "SELECT * FROM tvshow  
+        WHERE name = ?";
+        return $this->db->query($sql, [$name])->row();  
+    }
+    
+    public function getTvshow_by_genre($genre) {
+        $sql = "SELECT tv.*, p.jpeg,
+                       (SELECT COUNT(*) FROM season WHERE season.tvShowId = tv.id) AS nb
+                FROM tvshow tv
+                JOIN tvshow_genre tg ON tv.id = tg.tvShowId
+                JOIN genre g ON g.id = tg.genreId
+                JOIN poster p ON tv.posterId = p.id 
+                WHERE g.name = ?";
+        
+        return $this->db->query($sql, [$genre])->result();
+    }
+    
+    public function getTvshow_by_note($note) {
+        $sql = "SELECT tv.id, tv.name, tv.overview, tv.posterId, tv.homepage, p.jpeg,
+                       AVG(c.note) AS avg_note,
+                       (SELECT COUNT(*) FROM season WHERE season.tvShowId = tv.id) AS nb
+                FROM tvshow tv
+                JOIN comm_note_serie c ON tv.id = c.id_tvshow
+                JOIN poster p ON tv.posterId = p.id 
+                GROUP BY tv.id, tv.name, tv.overview, tv.posterId, tv.homepage, p.jpeg
+                HAVING avg_note >= ?";
+        
+        return $this->db->query($sql, [$note])->result();
+    }
+    
+    public function get_assertion_filter($list1, $list2) {
+        $ids1 = array_column($list1, 'id');
+        $ids2 = array_column($list2, 'id');
+        $common_ids = array_intersect($ids1, $ids2);
+        
+        // Retourne les objets filtrés
+        return array_filter($list1, function($item) use ($common_ids) {
+            return in_array($item->id, $common_ids);
+        });
+    }
+    
 }
 ?>

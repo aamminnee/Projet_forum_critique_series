@@ -40,12 +40,31 @@
 
             <ul>
                 <li>
-                    <form method="GET" action="." role="search">
+                    <form method="GET" action="<?= site_url('tvshow/tri_selection') ?>">
                         <select name="type" aria-label="Type">
                             <option selected disabled value="">Genre</option>
+                            <option value="Action & Adventure">Action</option>
+                            <option value="Comédie">Comédie</option>
+                            <option value="Drame">Drame</option>
+                            <option value="Crime">Crime</option>
+                            <option value="Science-Fiction & Fantastique">Science-Fiction & Fantastique</option>
+                            <option value="Mystère">Mystère</option>
+                            <option value="Western">Western</option>
+                            <option value="Familial">Familial</option>
+                            <option value="Animation">Animation</option>
+                            <option value="Romance">Romance</option>
+                            <option value="War & Politics">War & Politics</option>
                         </select>
-                        <input name="search" type="search" placeholder="Search" />
-                        <input type="submit" value="Search" />
+                        <select name="note" aria-label="Note">
+                            <option selected disabled value="">Note minimale</option>
+                            <option value="1">1 ★ et plus</option>
+                            <option value="2">2 ★ et plus</option>
+                            <option value="3">3 ★ et plus</option>
+                            <option value="4">4 ★ et plus</option>
+                            <option value="5">5 ★</option>
+                        </select>
+                        <input name="search" type="search" placeholder="Rechercher une série..." />
+                        <input type="submit" value="Rechercher" />
                     </form>
                 </li>
             </ul>
