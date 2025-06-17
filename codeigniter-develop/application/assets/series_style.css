@@ -1,0 +1,26 @@
+        .rating {
+            font-size: 2rem;
+            color: lightgray;
+            cursor: pointer;
+            direction: rtl;
+            unicode-bidi: bidi-override;
+        }
+        .rating input[type="radio"] {
+            display: none;
+        }
+        .rating input[type="radio"]:checked ~ label {
+            color: gold;
+        }
+        .rating label:hover,
+        .rating label:hover ~ label {
+            color: gold;
+        }
+        .comment-item {
+            border-bottom: 1px solid #ddd;
+            padding: 10px 0;
+        }
+        .comment-item time {
+            display: block;
+            font-size: 0.9em;
+            color: gray;
+        }

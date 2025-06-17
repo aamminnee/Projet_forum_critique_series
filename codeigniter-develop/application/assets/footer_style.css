@@ -1,0 +1,68 @@
+
+html, body {
+  height: 100%;
+  margin: 0;           
+}
+
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+
+main.container {
+  flex: 1 0 auto;     
+}
+
+
+footer {
+  background-color: var(--surface-3);
+  color: var(--text-primary);
+  padding: 2em 0;
+  font-size: 0.9rem;
+}
+
+
+footer .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.5em;
+  margin-bottom: 1.5em;
+}
+
+footer h6 {
+  margin-bottom: 0.5em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+footer ul li {
+  margin: 0.3em 0;
+}
+
+footer ul li a {
+  color: inherit;
+  text-decoration: none;
+}
+
+footer ul li a:hover {
+  text-decoration: underline;
+}
+
+footer ul.icons li i {
+  margin-right: 0.5em;
+}
+
+footer p.copyright {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-meta);
+  margin: 0;
+}
