@@ -1,81 +1,93 @@
-<h2><?php echo htmlspecialchars($show->name); ?></h2>
+<?= link_tag('assets/series_style.css') ?>
+    <title>Détails de la série</title>
+</head>
+<body>
 
-<p><strong>Résumé :</strong><br><?php echo nl2br(htmlspecialchars($show->overview)); ?></p>
+<div class="container" style="padding: 20px; max-width: 900px; margin: auto;">
 
-<?php if (isset($poster) && $poster): ?>
-    <img src="data:image/jpeg;base64,<?php echo base64_encode($poster->jpeg); ?>" alt="Poster" style="max-width: 300px;">
-<?php endif; ?>
+     
+    <div class="series-details" style="display: flex; gap: 20px; margin-bottom: 40px;">
+        <div class="series-poster" style="flex-shrink: 0;">
+            <?php if (!empty($serie->jpeg)): ?>
+                <img src="data:image/jpeg;base64,<?= base64_encode($serie->jpeg) ?>" alt="Poster de la série" style="max-width: 250px; border-radius: 8px;">
+            <?php endif; ?>
+        </div>
 
-<?php if (!empty($genres)): ?>
-    <p><strong>Genres :</strong>
-        <?php foreach ($genres as $genre): ?>
-            <?php echo htmlspecialchars($genre->name); ?> <!-- 'name' est la colonne dans la table 'genre' -->
-        <?php endforeach; ?>
-    </p>
-<?php endif; ?>
-
-<h3>Saisons</h3>
-<?php if (!empty($seasons)): ?>
-    <ul>
-        <?php foreach ($seasons as $season): ?>
-            <li>
-                <?php echo htmlspecialchars($season->name); ?> 
-               
-            </li>
-        <?php endforeach; ?>
-    </ul>
-<?php else: ?>
-    <p>Aucune saison disponible.</p>
-<?php endif; ?>
-<h3>Note moyenne des utilisateurs :</h3>
-
-<?php
-$moyenne = 0;
-$nb_notes = 0;
-
-foreach ($commentaires as $com) {
-    $moyenne += $com->note;
-    $nb_notes++;
-}
-
-if ($nb_notes > 0) {
-    $note_sur_5 = round($moyenne / $nb_notes); 
-    echo "<p>";
-    for ($i = 1; $i <= 5; $i++) {
-        echo $i <= $note_sur_5 ? "⭐" : "☆";
-    }
-    echo " ({$note_sur_5} / 5)";
-    echo "</p>";
-} else {
-    echo "<p>Pas encore de note.</p>";
-}
-?>
-
-<h3>Donner une note à la série :</h3>
-<form method="post" action="<?php echo site_url('Series/rate'); ?>">
-    <input type="hidden" name="tvShowId" value="<?php echo $show->id; ?>">
-    <label for="note">Votre note :</label>
-    <select name="note" id="note" required>
-        <option value="1">⭐</option>
-        <option value="2">⭐⭐</option>
-        <option value="3">⭐⭐⭐</option>
-        <option value="4">⭐⭐⭐⭐</option>
-        <option value="5">⭐⭐⭐⭐⭐</option>
-    </select>
-    <input type="submit" value="Donner une note sur la série">
-</form>
+        <div class="series-info">
+            <h1><?= htmlspecialchars($serie->name) ?></h1>
+            <?php if (isset($average_note) && isset($average_note->average_note)) : ?>
+                <p><strong>Note moyenne :</strong> <?= round($average_note->average_note, 2) ?>/5</p>
+            <?php else : ?>
+                <p>Pas encore de note moyenne.</p>
+            <?php endif; ?>
+            <?php if (!empty($genre)): ?>
+            <p><strong>Genres :</strong>
+                <?php foreach ($genre as $g): ?>
+                    <?= htmlspecialchars($g->name) ?>
+                <?php endforeach; ?>
+            </p>
+            <?php endif; ?>
+            <p><?= nl2br(htmlspecialchars($serie->overview)) ?></p>
+        </div>
+    </div>
 
 
-<h3>Commentaires</h3>
-<?php if (!empty($commentaires)): ?>
-    <ul>
-        <?php foreach ($commentaires as $com): ?>
-            <li>
-                <strong>Note :</strong> <?php echo $com->note; ?>/20<br>
-                <strong>Commentaire :</strong> <?php echo htmlspecialchars($com->commentaire); ?>
-            </li>
-        <?php endforeach; ?>
-    </ul>
-<?php else: ?>
-    <p>Aucun commentaire pour cette série.</p>
-<?php endif; ?>
+    <div class="seasons-section">
+        <h3>Les saisons</h3>
+        <div class="season-list" style="display: flex; flex-wrap: wrap; gap: 20px;">
+            <?php foreach ($saisons as $saison): ?>
+                <article class="season-item" style="text-align: center; width: 200px;">
+                    <?php if (!empty($saison->jpeg)): ?>
+                        <img src="data:image/jpeg;base64,<?= base64_encode($saison->jpeg) ?>" alt="Poster de la saison" style="width: 100%; border-radius: 8px;">
+                    <?php endif; ?>
+                    <h4>
+                        <a href="<?= htmlspecialchars("Saison?id=" . $saison->id) ?>">
+                            <?= htmlspecialchars($saison->name) ?>
+                        </a>
+                    </h4>
+                </article>
+            <?php endforeach; ?>
+        </div>
+    </div>
+
+    <?php if ($session->userdata('name')): ?>
+        <?php if (!$in_table_serie): ?>
+            <form method="POST" style="margin-top: 40px; max-width: 600px;">
+                <h3>Noter la série</h3>
+                <div class="rating">
+                    <?php for ($i = 5; $i >= 1; $i--): ?>
+                        <input type="radio" id="star<?= $i ?>" name="note" value="<?= $i ?>" required>
+                        <label for="star<?= $i ?>" aria-label="<?= $i ?> étoiles">☆</label>
+                    <?php endfor; ?>
+                </div>
+                <div class="comments-section" style="margin-top: 30px;">
+                    <h3>Laisser un commentaire</h3>
+                    <textarea class="comment-box" id="comment-box" placeholder="Écrivez votre commentaire ici..." rows="5" style="width: 100%;" name="commentaire"><?= isset($comment) ? htmlspecialchars($comment) : '' ?></textarea>
+                    <button type="submit" style="margin-top: 20px;">Envoyer</button>
+                </div>
+            </form>
+        <?php else: ?>
+            <p style="margin-top: 30px;">Vous avez déjà noté et commenté cette série.</p>
+        <?php endif; ?>
+    <?php else: ?>
+        <p style="margin-top: 30px; color: #555;">Vous devez être connecté pour noter ou commenter cette série.</p>
+    <?php endif; ?>
+
+    <div class="comment-list" id="comment-list" style="margin-top: 20px; max-width: 900px;">
+        <h3>Commentaires (<?= count($comments) ?>)</h3>
+        <?php if (empty($comments)): ?>
+            <p>Aucun commentaire pour le moment.</p>
+        <?php else: ?>
+            <?php foreach (array_reverse($comments) as $c): ?>
+                <div class="comment-item">
+                    <div>Note : <?= str_repeat('⭐', (int)$c->note) ?></div>
+                    <p><?= nl2br(htmlspecialchars($c->commentaire)) ?></p>
+                    <div>Par : <?= htmlspecialchars($c->name) ?></div>
+                </div>
+            <?php endforeach; ?>
+        <?php endif; ?>
+    </div>
+
+</div>
+</body>
+</html>

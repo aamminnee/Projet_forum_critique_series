@@ -21,15 +21,5 @@ class CommentaireNotationSerie_model extends CI_Model {
     public function get_all() {
         return $this->db->get('commentaire_et_notation_serie')->result();
     }
-	public function get_by_tvshow($tvShowId) {
-		return $this->db->get_where('commentaire_et_notation_serie', ['tvShowId' => $tvShowId])->result();
-	}
-	public function ajouter_note($tvShowId, $utilisateurId, $note) {
-		$this->db->insert('commentaire_et_notation_serie', [
-			
-			'note' => $note
-		]);
-	}
-
-
 }
+?>

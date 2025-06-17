@@ -22,3 +22,4 @@ class CommentaireNotationSeason_model extends CI_Model {
         return $this->db->get('commentaire_et_notation_season')->result();
     }
 }
+?>
