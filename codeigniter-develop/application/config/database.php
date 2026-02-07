@@ -70,10 +70,10 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 $active_group = 'default';
 $db['default'] = array(
 	'dsn'	=> '',
-	'hostname' => 'dwarves.iut-fbleau.fr',
-	'username' => 'aissyne',
-	'password' => 'aissyne',
-	'database' => 'aissyne',
+	'hostname' => 'localhost',
+	'username' => 'admin',
+	'password' => 'Pokemon.v.5',
+	'database' => 'series',
 	'dbdriver' => 'mysqli',
 	'dbprefix' => '',
 	'pconnect' => FALSE,
